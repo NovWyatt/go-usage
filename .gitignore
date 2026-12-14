@@ -1,0 +1,7 @@
+.npm-cache/
+node_modules/
+dist/
+.state/
+.claude/
+*.log
+.go-usage-state.json

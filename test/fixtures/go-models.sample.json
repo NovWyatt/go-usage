@@ -1,0 +1,313 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "type": "chat",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+      "family": "deepseek-flash",
+      "open_weights": true,
+      "release_date": "2026-10-17",
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0.15,
+            "cache": {
+              "read": 0.003
+            }
+          },
+          "output": {
+            "price": 0.6
+          }
+        },
+        "multipliers": [
+          {
+            "when": {
+              "utc_days": {
+                "in": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri"
+                ]
+              },
+              "any": [
+                {
+                  "all": [
+                    {
+                      "utc_hours": {
+                        "gte": "01:00"
+                      }
+                    },
+                    {
+                      "utc_hours": {
+                        "lt": "04:00"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "utc_hours": {
+                        "gte": "06:00"
+                      }
+                    },
+                    {
+                      "utc_hours": {
+                        "lt": "10:00"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "factor": 2
+          }
+        ]
+      },
+      "go": {
+        "monthly_usage": {
+          "go": 100,
+          "go-plus": 200,
+          "go-teams": 105
+        },
+        "training": false,
+        "zdr": true,
+        "limited_regions": false,
+        "featured": true
+      }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "type": "chat",
+      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
+      "family": "glm",
+      "open_weights": true,
+      "release_date": "2026-08-14",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 1.4,
+            "cache": {
+              "read": 0.26
+            }
+          },
+          "output": {
+            "price": 4.4
+          }
+        }
+      },
+      "go": {
+        "monthly_usage": {
+          "go": 200,
+          "go-plus": 400,
+          "go-teams": 205
+        },
+        "training": false,
+        "zdr": true,
+        "limited_regions": false,
+        "featured": true
+      }
+    },
+    {
+      "id": "jev-1.14",
+      "name": "Jev 1.14",
+      "type": "decision",
+      "description": "System One model for fast, typed probabilistic decisions over text or structured state",
+      "family": "jev",
+      "open_weights": false,
+      "release_date": "2026-10-14",
+      "modalities": {
+        "input": [
+          "text",
+          "image/png",
+          "image/jpeg"
+        ],
+        "output": [
+          "decision"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": false
+        }
+      },
+      "limit": {
+        "context": 64000
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0.042
+          },
+          "output": {
+            "price": 0
+          }
+        }
+      },
+      "go": {
+        "monthly_usage": {
+          "go": 10,
+          "go-plus": 40,
+          "go-teams": 15
+        },
+        "training": false,
+        "zdr": true,
+        "limited_regions": true,
+        "featured": false
+      }
+    },
+    {
+      "id": "text-embedding-3-small",
+      "name": "text-embedding-3-small",
+      "type": "embedding",
+      "description": "Small, efficient OpenAI text embedding model",
+      "family": "text-embedding",
+      "open_weights": false,
+      "release_date": "2024-01-25",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": false
+        }
+      },
+      "limit": {
+        "context": 8192,
+        "output": 0
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0.02
+          },
+          "output": {
+            "price": 0
+          }
+        }
+      },
+      "go": {
+        "monthly_usage": {
+          "go": 10,
+          "go-plus": 40,
+          "go-teams": 15
+        },
+        "training": false,
+        "zdr": false,
+        "limited_regions": false,
+        "featured": false
+      }
+    },
+    {
+      "id": "beam-contributor",
+      "name": "Beam Contributor",
+      "type": "chat",
+      "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
+      "family": "beam",
+      "open_weights": true,
+      "release_date": "2026-12-01",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": {
+          "supported": true,
+          "effort": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0,
+            "cache": {
+              "read": 0
+            }
+          },
+          "output": {
+            "price": 0
+          }
+        }
+      },
+      "go": {
+        "monthly_usage": null,
+        "training": true,
+        "zdr": false,
+        "limited_regions": true,
+        "featured": true
+      }
+    }
+  ]
+}

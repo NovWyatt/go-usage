@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Go Usage — xem thử panel</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: Canvas; color: CanvasText; }
+      body[data-theme="dark"] { background: #1b1b1d; color: #e4e4e7; color-scheme: dark; }
+      body[data-theme="light"] { background: #fafafa; color: #1c1c1e; color-scheme: light; }
+      #frame { width: 420px; height: 100vh; border-right: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+      .bar { position: fixed; top: 8px; right: 10px; font-size: 12px; display: flex; gap: 6px; }
+      .bar button { font: inherit; padding: 3px 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="bar"><button id="light">Sáng</button><button id="dark">Tối</button></div>
+    <div id="frame"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
